@@ -114,14 +114,33 @@ test.describe('Tier 2 — Boundary, Negative & Adversarial Tests (40 tests)', ()
     guard.assertClean();
   });
 
-  test('T2-09: Oversized >8KB ?duel= and >10KB ?seed= load responsively without hanging', async ({ page }) => {
+  test('T2-09: Oversized ?duel= and ?seed= (up to >10KB locally, ~7.8KB under github.io CDN 8KB URI ceiling) load responsively without hanging', async ({ page }) => {
     const guard = attachErrorGuard(page);
-    const hugeDuel = buildOversizedDuelParam(1500);
-    expect(hugeDuel.length).toBeGreaterThan(8_000);
+    // GitHub Pages CDN enforces an 8,192-byte request-URI ceiling (HTTP 414 before SPA loads).
+    // Locally / on non-github.io hosts we preserve >8KB ?duel= (11,654B) and 10KB ?seed=;
+    // on *.github.io we test ~7.8KB payloads (total path+query <8,100B) that still exceed app caps
+    // (MAX_CHECKPOINTS_LEN=1200, MAX_SEED_LENGTH=64).
+    const isGitHubPages = /\.github\.io/i.test(process.env.BASE_URL ?? '');
+
+    const hugeDuel = isGitHubPages
+      ? buildDuelParam({
+          seed: 'oversized-seed-' + 'x'.repeat(500),
+          rivalName: 'GiantRival_' + 'R'.repeat(128),
+          rivalScore: 999999,
+          checkpoints: Array.from({ length: 1250 }, (_, i) => i + 1),
+        })
+      : buildOversizedDuelParam(1500);
+
+    if (isGitHubPages) {
+      expect(hugeDuel.length).toBeGreaterThan(7_500);
+      expect(hugeDuel.length).toBeLessThan(8_000);
+    } else {
+      expect(hugeDuel.length).toBeGreaterThan(8_000);
+    }
     await page.goto(withSandboxQuery({ duel: hugeDuel }));
     await assertMenuVisible(page);
 
-    const hugeSeed = 'S'.repeat(10_240);
+    const hugeSeed = 'S'.repeat(isGitHubPages ? 7_800 : 10_240);
     await page.goto(withSandboxQuery({ seed: hugeSeed }));
     await assertMenuVisible(page);
     guard.assertClean();
