@@ -1,0 +1,19 @@
+name = "pulse-rush-worker"
+main = "worker/index.ts"
+compatibility_date = "2026-01-01"
+
+# Bind custom domain route when deploying commercial production:
+# routes = ["<your-domain>/api/*"]
+
+[vars]
+MONETIZATION_MODE = "sandbox"
+ALLOWED_ORIGIN = "*"
+ADSENSE_CLIENT_ID = ""
+APPLIXIR_ZONE_ID = ""
+ADSGRAM_BLOCK_ID = ""
+TELEGRAM_PAYMENT_PROVIDER_TOKEN = ""
+
+[[d1_databases]]
+binding = "DB"
+database_name = "pulse-rush-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"

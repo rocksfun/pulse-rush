@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070913" />
+    <title>Support &amp; How to Play — PULSE RUSH</title>
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #070913;
+        color: #e6f7ff;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: max(20px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom));
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(0, 245, 212, 0.45);
+        color: #00f5d4;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+        background: rgba(0, 245, 212, 0.08);
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+        letter-spacing: 0.04em;
+        color: #00f5d4;
+      }
+      h2 {
+        margin-top: 24px;
+        font-size: 18px;
+        color: #ff4da6;
+      }
+      .card {
+        background: rgba(15, 22, 46, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 20px;
+      }
+      ul {
+        padding-left: 20px;
+      }
+      a {
+        color: #00f5d4;
+      }
+      code {
+        background: rgba(255, 255, 255, 0.08);
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-size: 0.9em;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <a class="back-link" href="./">&larr; Back to PULSE RUSH</a>
+      <article class="card">
+        <h1>Support &amp; How to Play</h1>
+        <p>Master one-thumb Snap-Dash timing and challenge rivals on identical seeds.</p>
+
+        <h2>Controls &amp; Timing Grades</h2>
+        <ul>
+          <li><strong>Snap-Dash:</strong> Tap anywhere (or press <code>Space</code> / Arrow keys) to dash between neon rails.</li>
+          <li><strong>PERFECT (&plusmn;40ms center):</strong> 3x combo multiplier, ascending harmonic chime, radial shockwave, and speed surge.</li>
+          <li><strong>GRAZE (&lt;8px near laser edge):</strong> +150 clutch bonus and spark burst.</li>
+          <li><strong>GOOD:</strong> Safe gate clearance.</li>
+          <li><strong>MISS:</strong> 250ms shatter &mdash; use 1 Revive per run (Rewarded Ad or Revive Token) or tap Retry for instant restart.</li>
+        </ul>
+
+        <h2>Daily #N &amp; Rival Duels</h2>
+        <p>
+          <code>DAILY #N</code> generates a global deterministic track every day at
+          <strong>00:00 UTC</strong>. Share a duel link (<code>?duel=...</code>) so friends
+          race the exact same gate phases against your live translucent ghost.
+        </p>
+
+        <h2>Troubleshooting</h2>
+        <ul>
+          <li><strong>No audio on iOS/Android:</strong> Tap the canvas or unmute button once to unlock Web Audio playback, and ensure your device ringer/silent switch is not muted.</li>
+          <li><strong>Stale offline cache:</strong> Reload while online so the Service Worker refreshes cached assets.</li>
+        </ul>
+
+        <p>
+          See also: <a href="./privacy.html">Privacy Policy</a> &middot;
+          <a href="./">Play PULSE RUSH</a>
+        </p>
+      </article>
+    </main>
+  </body>
+</html>

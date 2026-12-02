@@ -1,0 +1,15 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+playwright-report-e2e/
+coverage/
+*.tsbuildinfo
+.DS_Store
+.agents/
+.wrangler/
+.env
+.env.*
+android/keystore.properties
+*.jks
+*.keystore

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#070913" />
+    <title>Privacy Policy — PULSE RUSH</title>
+    <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #070913;
+        color: #e6f7ff;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+      .wrap {
+        max-width: 680px;
+        margin: 0 auto;
+        padding: max(20px, env(safe-area-inset-top)) 20px max(32px, env(safe-area-inset-bottom));
+      }
+      .back-link {
+        display: inline-block;
+        margin-bottom: 20px;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1px solid rgba(0, 245, 212, 0.45);
+        color: #00f5d4;
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 14px;
+        background: rgba(0, 245, 212, 0.08);
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 28px;
+        letter-spacing: 0.04em;
+        color: #00f5d4;
+      }
+      h2 {
+        margin-top: 24px;
+        font-size: 18px;
+        color: #ff4da6;
+      }
+      .card {
+        background: rgba(15, 22, 46, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 16px;
+        padding: 20px;
+      }
+      a {
+        color: #00f5d4;
+      }
+      code {
+        background: rgba(255, 255, 255, 0.08);
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-size: 0.9em;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <a class="back-link" href="./">&larr; Back to PULSE RUSH</a>
+      <article class="card">
+        <h1>Privacy Policy</h1>
+        <p>Last updated: December 1, 2026</p>
+
+        <h2>1. Local Browser Storage</h2>
+        <p>
+          PULSE RUSH stores your personal best scores, mute preference, local Rival Ledger,
+          and entitlement state inside your browser's <code>localStorage</code> and offline
+          Service Worker cache so the game works instantaneously and offline.
+        </p>
+
+        <h2>2. URL Rival Challenges</h2>
+        <p>
+          Challenge links (<code>?duel=...</code>) encode deterministic seed parameters and
+          run checkpoints directly in the URL so async ghost duels work without requiring
+          account creation.
+        </p>
+
+        <h2>3. Optional Online Leaderboards &amp; Telemetry</h2>
+        <p>
+          When hosted with the commercial edge backend, daily leaderboard submissions,
+          telemetry counters, and purchase verification requests may be processed via
+          <code>/api/*</code> endpoints. In Sandbox Mode, all flows operate locally in your
+          browser without external payment charges.
+        </p>
+
+        <h2>4. Payments &amp; Advertising</h2>
+        <p>
+          In live commercial deployments, payments are processed directly by Stripe Checkout
+          (we never store raw payment card details), and rewarded/interstitial ads are
+          governed by the active web H5 ad provider's privacy terms.
+        </p>
+
+        <h2>5. Managing Your Data</h2>
+        <p>
+          You can erase all locally stored scores, preferences, and cached assets at any
+          time using your browser's <em>Clear site data</em> setting. Need help? Visit
+          <a href="./support.html">Support &amp; How to Play</a>.
+        </p>
+      </article>
+    </main>
+  </body>
+</html>
