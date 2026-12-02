@@ -1,29 +1,32 @@
 # PULSE RUSH — User Handoff & Live Commercial Activation Checklist
 
-This runbook documents the target autonomous Day-0 Sandbox baseline (to be deployed in Milestone M5 via `.github/workflows/deploy.yml`) and every account, fee, identity/tax verification (KYC/W-9/D-U-N-S), DNS/routing/webhook configuration, environment secret, and CLI command required from the user to activate live commercial revenue.
+This runbook documents the **live autonomous Day-0 Sandbox baseline** deployed on GitHub Pages (`https://rocksfun.github.io/pulse-rush/`, repository `https://github.com/rocksfun/pulse-rush`, via `.github/workflows/deploy.yml`) and every account, fee, identity/tax verification (KYC/W-9/D-U-N-S), DNS/routing/webhook configuration, environment secret, and CLI command required from the user to activate live commercial revenue.
 
 ---
 
-## 0. Target Autonomous Day-0 Baseline (Deployed in Milestone M5 — Not Yet Live During M1 Pre-Build)
+## 0. Live Autonomous Day-0 Baseline (Deployed on GitHub Pages)
 
-> **M1 Pre-Build Status Note:** `https://rocksfun.github.io/pulse-rush/` currently returns **`HTTP/2 404`** during Milestone M1 because application code and `.github/workflows/deploy.yml` are built and deployed in Milestones M2–M5.
+> **Live Deployment Status:** `https://rocksfun.github.io/pulse-rush/` is deployed via GitHub Actions (`.github/workflows/deploy.yml`, `build_and_test` -> `deploy`, built with `VITE_BASE_PATH=/pulse-rush/`, `VITE_MONETIZATION_MODE=sandbox`, `VITE_API_BASE_URL=''`) from `https://github.com/rocksfun/pulse-rush` and returns **`HTTP 200 OK`**.
 
-- **Target Autonomous Day-0 Baseline (Deployed in Milestone M5 — Not Yet Live During M1 Pre-Build):**
-  - **Target URL:** `https://rocksfun.github.io/pulse-rush/` (to be deployed via GitHub Actions `.github/workflows/deploy.yml` under authenticated `gh` account `rocksfun` once M2–M5 complete).
+- **Live Autonomous Day-0 Baseline (GitHub Pages — Sandbox Mode):**
+  - **Live URL:** `https://rocksfun.github.io/pulse-rush/` (`HTTP 200 OK`)
+  - **Repository:** `https://github.com/rocksfun/pulse-rush`
+  - **Deployment Workflow:** `.github/workflows/deploy.yml` (under GitHub account `rocksfun`)
   - **Mode:** **Sandbox Mode** (`?monetization=sandbox`, automatically enabled whenever live Stripe/Ad keys are unset).
-  - **What Will Work End-to-End Autonomously in M5:** Complete `9:16` arcade gameplay, `DAILY #N` UTC seed (`/?mode=daily`), async Rival Ghost duels (`/?duel=<base64url_payload>`), Wordle emoji & PNG share cards, 3-second interactive Sandbox Rewarded/Interstitial Ad overlay, Sandbox Stripe Checkout modal, and local signed entitlements (`localStorage`).
+  - **What Works End-to-End Autonomously Today:** Complete `9:16` arcade gameplay, `DAILY #N` UTC seed (`/?mode=daily`), async Rival Ghost duels (`/?duel=<base64url_payload>`), Wordle emoji & PNG share cards, 3-second interactive Sandbox Rewarded/Interstitial Ad overlay, Sandbox Stripe Checkout modal, local signed entitlements (`localStorage`), and full offline PWA support (`manifest.json`, `sw.js`, `privacy.html`, `support.html`).
 - **Why User Action Is Required for Live Commercial Revenue:**
   - GitHub Pages prohibits commercial e-commerce per its Terms of Service; live commercial hosting requires a **Cloudflare** account + custom domain.
   - **Stripe**, **Google AdSense / Playgama / AppLixir**, **Telegram TON / Fragment**, **Apple App Store**, **Google Play Store**, and **Discovery Portals (itch.io / CrazyGames / Poki)** legally require human identity verification (KYC), tax forms (`W-9` / `W-8BEN` / Tipalti), bank routing details, and store fees (`$99/yr` Apple, `$25` Google Play).
 
-### Day-0 Verification (Run After Milestone M5 Deployment)
-- [ ] Verify the deployed GitHub Pages site returns HTTP `200` (not M1's pre-build `404`) and serves all 3 canonical entry modes cleanly:
+### Day-0 Verification
+- [x] Verify the deployed GitHub Pages site returns HTTP `200` across all canonical entry modes and PWA/compliance routes (`manifest.json`, `sw.js`, `privacy.html`, `support.html`):
   ```bash
-  curl -I -sS https://rocksfun.github.io/pulse-rush/ | head -n 5
-  # Open in mobile browser or Playwright viewport (390x844):
-  # 1. https://rocksfun.github.io/pulse-rush/
-  # 2. https://rocksfun.github.io/pulse-rush/?mode=daily
-  # 3. https://rocksfun.github.io/pulse-rush/?monetization=sandbox
+  for path in "" "?mode=daily" "?monetization=sandbox" "manifest.json" "sw.js" "privacy.html" "support.html"; do
+    echo -n "/${path} -> "
+    curl -sS -o /dev/null -w "HTTP %{http_code}\n" "https://rocksfun.github.io/pulse-rush/${path}"
+  done
+  # Live mobile-viewport E2E suite (390x844, 103 tests):
+  BASE_URL=https://rocksfun.github.io/pulse-rush/ npx playwright test -c tests/e2e/playwright.e2e.config.ts
   ```
 
 ---
@@ -51,7 +54,7 @@ This runbook documents the target autonomous Day-0 Sandbox baseline (to be deplo
   - `VITE_API_BASE_URL=https://<your-domain>`
 - [ ] **A4b. Bind Cloudflare Worker `/api/*` Route:** Configure `routes = ["<your-domain>/api/*"]` in `wrangler.toml` (or Cloudflare Dashboard -> *Workers & Pages* -> *pulse-rush-worker* -> *Settings* -> *Triggers / Workers Routes*) so all `/api/*` requests route to the Worker instead of Cloudflare Pages static hosting.
 - [ ] **A4c. Verify Compliance & Legal Pages:** Confirm the deployed Cloudflare Pages bundle serves `https://<your-domain>/privacy` (Privacy Policy), `https://<your-domain>/support` (Support page), and the semantic HTML landing / Daily Leaderboard / How-to-Play / Changelog shell required for AdSense H5, Stripe, Apple App Store, and Google Play compliance.
-- [ ] **A5.** Deploy the Cloudflare Worker API (`worker/`) and Pages static bundle:
+- [ ] **A5.** Update `MONETIZATION_MODE = "live"` in `wrangler.toml` (or Worker vars; `wrangler.toml` defaults to `"sandbox"`) when activating live commercial production, then deploy the Cloudflare Worker API (`worker/`) and Pages static bundle:
   ```bash
   npx wrangler deploy
   VITE_BASE_PATH=/ VITE_API_BASE_URL=https://<your-domain> npm run build
@@ -216,7 +219,7 @@ This runbook documents the target autonomous Day-0 Sandbox baseline (to be deplo
 
 | Variable / Secret | Location | Example / Format | Sandbox Default (Unset) | Required Phase |
 |---|---|---|---|---|
-| `VITE_BASE_PATH` | CF Pages / GH Actions | `/pulse-rush/` or `/` | `/` | Day 0 / Phase A |
+| `VITE_BASE_PATH` | CF Pages / GH Actions | `/pulse-rush/` or `/` | `./` (`vite.config.ts`; `/pulse-rush/` in `.github/workflows/deploy.yml`, `/` in Phase A CF Pages) | Day 0 / Phase A |
 | `VITE_API_BASE_URL` | CF Pages Build Env | `https://<your-domain>` | `""` (local only) | Phase A |
 | `VITE_MONETIZATION_MODE` | CF Pages Build Env | `live` or `sandbox` | `sandbox` | Phase A/B |
 | `VITE_STRIPE_PUBLISHABLE_KEY` | CF Pages Build Env | `pk_live_...` | Triggers Sandbox IAP | Phase B |
@@ -263,6 +266,6 @@ curl -fsS -X POST https://<your-domain>/api/checkout \
 npx wrangler d1 execute pulse-rush-db --remote --command "SELECT count(*) AS entitlement_rows FROM entitlements;"
 npx wrangler tail
 
-# 5. Run Live Browser Smoke Check (once M2-M5 test suite is present)
-BASE_URL=https://<your-domain> npx playwright test tests/e2e/
+# 5. Run Live Browser E2E Suite
+BASE_URL=https://<your-domain> npx playwright test -c tests/e2e/playwright.e2e.config.ts
 ```
